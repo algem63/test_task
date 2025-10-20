@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "com.example.grpc";
+option java_outer_classname = "MessageProto";
+
+service MessageSender {
+  rpc SendMessage (Message) returns (Response);
+}
+
+message Message {
+  string text = 1;
+}
+
+message Response {
+  bool success = 1;
+  string server_message = 2;
+  string timestamp = 3;
+}
